@@ -57,7 +57,7 @@ int main()
     // Run CPU Version
 
     {
-        Timer cpuTimer("CPU Vector Addition");
+        Timer cpuTimer("CPU 1D Vector Addition");
         _1d_vector_addition_cpu(h_a, h_b, h_c_cpu, n);
     }
 
@@ -84,7 +84,7 @@ int main()
     // Run GPU Version
 
     {
-        Timer gpuTimer("GPU Vector Addition");
+        Timer gpuTimer("GPU 1D Vector Addition");
         _1d_vector_addition_kernel<<<blocksPerGrid, threadsPerBlock>>>(d_a, d_b, d_c, n);
 
         // Synchronization also reports errors from the asynchronous kernel launch.
@@ -109,7 +109,7 @@ int main()
     }
 
     // Free Allocated Memory
-    // Good Practice to free up GPU Memory before CPU Memory
+    // ~~ Good Practice to free up GPU Memory before CPU Memory
 
     free_device(d_a);
     free_device(d_b);
