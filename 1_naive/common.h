@@ -107,3 +107,42 @@ inline bool verify_results(const float* result, const float* reference, size_t c
     return true;
 }
 
+inline bool verify_row_sums(const float* values, int num_rows, int num_cols, float tolerance = 1e-5f)
+{
+    for (int row = 0; row < num_rows; row++)
+    {
+        float row_sum = 0.0f;
+        for (int col = 0; col < num_cols; col++)
+        {
+            row_sum += values[row * num_cols + col];
+        }
+
+        if (abs(row_sum - 1.0f) > tolerance)
+        {
+            cerr << "Row " << row << " sum: " << row_sum << " (expected ~1.0)" << endl;
+            return false;
+        }
+    }
+
+    return true;
+}
+
+inline void print_softmax_examples(const float* input, const float* output, int num_cols)
+{
+    cout << "\nExample - First row input: ";
+    for (int col = 0; col < num_cols && col < 5; col++)
+    {
+        cout << input[col] << " ";
+    }
+    if (num_cols > 5) cout << "...";
+    cout << endl;
+
+    cout << "Example - First row softmax output: ";
+    for (int col = 0; col < num_cols && col < 5; col++)
+    {
+        cout << output[col] << " ";
+    }
+    if (num_cols > 5) cout << "...";
+    cout << endl;
+}
+
