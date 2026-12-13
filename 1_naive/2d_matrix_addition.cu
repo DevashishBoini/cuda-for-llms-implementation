@@ -11,7 +11,7 @@ using namespace std;
 
 
 
-void _2d_matrix_addition_cpu(const float *h_a,const float *h_b, float *h_c_cpu, const int num_rows, const int num_cols)
+void _2d_matrix_addition_cpu(const float *h_a, const float *h_b, float *h_c_cpu, const int num_rows, const int num_cols)
 {
     for(int i=0; i<num_rows; i++)
     {
@@ -24,7 +24,7 @@ void _2d_matrix_addition_cpu(const float *h_a,const float *h_b, float *h_c_cpu, 
 }
 
 
-__global__ void _2d_matrix_addition_kernel(const float *d_a,const float *d_b, float *d_c, const int num_rows, const int num_cols)
+__global__ void _2d_matrix_addition_kernel(const float *d_a, const float *d_b, float *d_c, const int num_rows, const int num_cols)
 {
     int globalColIdx = (blockIdx.x*blockDim.x) + threadIdx.x;
     int globalRowIdx = (blockIdx.y*blockDim.y) + threadIdx.y;

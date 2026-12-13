@@ -12,7 +12,9 @@ using namespace std;
 
 
 void _2d_matrix_transpose_cpu(const float *h_a, float *h_c_cpu, const int num_rows, const int num_cols)
-{
+{   
+
+    // Traversal wrt Original Dimensions
     for(int i=0; i<num_rows; i++)
     {
         for(int j=0; j<num_cols; j++)
