@@ -122,8 +122,8 @@ int main()
 
     dim3 threadsPerBlock (16, 16);  
     dim3 blocksPerGrid (
-        1 + (outputHeight - 1) / threadsPerBlock.x,
-        1 + (outputWidth - 1) / threadsPerBlock.y
+        1 + (outputWidth - 1) / threadsPerBlock.x,
+        1 + (outputHeight - 1) / threadsPerBlock.y
     ); 
 
     cout << "GPU: Launching " << blocksPerGrid.x << "x" << blocksPerGrid.y
