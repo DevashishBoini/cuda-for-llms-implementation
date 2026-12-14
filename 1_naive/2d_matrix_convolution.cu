@@ -26,6 +26,9 @@ void _2d_matrix_convolution_cpu(const float* h_input, const float* h_kernel, flo
     }
 }
 
+
+// allocate a thread for each output pixel
+// traverses the kernel using the inner two loops, calculating the single output pixel value corresponding to this coordinate.
 __global__ void _2d_matrix_convolution_kernel(const float* d_input, const float* d_kernel, float* d_output, const int inputHeight, const int inputWidth, const int kernelDim, const int outputHeight, const int outputWidth)
 {
     int globalColIdx = (blockIdx.x * blockDim.x) + threadIdx.x;

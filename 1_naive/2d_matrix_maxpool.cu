@@ -28,6 +28,8 @@ void _2d_matrix_maxpool_cpu(const float* h_input, float* h_output_cpu, const int
     }
 }
 
+
+// allocate a thread for each output pixel, which scans the corresponding input window and finds the maximum value
 __global__ void _2d_matrix_maxpool_kernel(const float* d_input, float* d_output, const int inputHeight, const int inputWidth, const int poolDim, const int outputHeight, const int outputWidth)
 {
     int globalColIdx = (blockIdx.x * blockDim.x) + threadIdx.x;

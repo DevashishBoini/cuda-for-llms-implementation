@@ -28,6 +28,7 @@ void _2d_matrix_transpose_cpu(const float *h_a, float *h_c_cpu, const int num_ro
 }
 
 
+// each thread responsible for moving an element from its original position to its corresponding transposed position
 __global__ void _2d_matrix_transpose_kernel(const float *d_a, float *d_c, const int num_rows, const int num_cols)
 {
     int globalColIdx = (blockIdx.x*blockDim.x) + threadIdx.x;

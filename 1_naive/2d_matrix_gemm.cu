@@ -33,6 +33,8 @@ void _2d_matrix_gemm_cpu(const float *h_a, const float *h_b, float *h_c_cpu, con
 }
 
 
+
+// Each thread corresponds to a element in Output Matrix and is responsible for calculating a complete dot product.
 __global__ void _2d_matrix_gemm_kernel(const float *d_a, const float *d_b, float *d_c, const int M_rows, const int N_cols, const int K_shared_dim)
 {
     int globalColIdx = (blockIdx.x*blockDim.x) + threadIdx.x;

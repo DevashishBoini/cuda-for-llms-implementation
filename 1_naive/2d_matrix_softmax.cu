@@ -48,8 +48,9 @@ void _2d_matrix_softmax_cpu(const float *h_a, float *h_c_cpu, const int num_rows
 }
 
 
-
+// allocates a thread for each output element, thus performing computations in parallel.
 // Highly Inefficient Repetitive Naive Implementation, here GPU is slower than CPU
+// The main reason for this inefficiency is that each thread must read the entire line containing its output value twice to compute it.
 __global__ void _2d_matrix_softmax_kernel(const float *d_a, float *d_c, const int num_rows, const int num_cols)
 {
     int globalColIdx = (blockIdx.x*blockDim.x) + threadIdx.x;
